@@ -474,7 +474,18 @@ p.lead{font-size:19px;line-height:1.65;color:var(--ink-soft);font-style:italic;f
 /* ---------- COVER ---------- */
 const cover = document.getElementById('cover');
 var musicBtn=document.getElementById('musicBtn'), bgm=document.getElementById('bgm');
-function startMusic(){ try{ if(bgm.currentTime<1.6) bgm.currentTime=1.6; }catch(e){} bgm.play().then(function(){ musicBtn.classList.add('playing'); musicBtn.setAttribute('aria-pressed','true'); musicBtn.setAttribute('aria-label','Stop music'); }).catch(function(){}); }
+var musicWanted=false, musicMuted=false;
+function startMusic(){
+  musicWanted=true;
+  var pr=bgm.play();
+  if(pr&&pr.then){ pr.then(function(){
+    musicBtn.classList.add('playing'); musicBtn.setAttribute('aria-pressed','true'); musicBtn.setAttribute('aria-label','Stop music');
+    try{ if(bgm.currentTime<1.6) bgm.currentTime=1.6; }catch(e){}
+  }).catch(function(){ /* retry on next tap */ }); }
+}
+document.addEventListener('pointerdown',function(){
+  if(musicWanted&&!musicMuted&&bgm.paused) startMusic();
+},{passive:true});
 document.getElementById('enterBtn').addEventListener('click', () => {
   cover.classList.add('open');
   document.body.classList.remove('locked');
@@ -485,8 +496,8 @@ document.getElementById('enterBtn').addEventListener('click', () => {
 bgm.addEventListener('timeupdate',function(){ if(bgm.currentTime>51.4){ try{ bgm.currentTime=1.6; }catch(e){} } });
 bgm.addEventListener('ended',function(){ try{ bgm.currentTime=1.6; }catch(e){} bgm.play().catch(function(){}); });
 musicBtn.addEventListener('click',function(){
-  if(bgm.paused){ startMusic(); }
-  else{ bgm.pause(); musicBtn.classList.remove('playing'); musicBtn.setAttribute('aria-pressed','false'); musicBtn.setAttribute('aria-label','Play music'); }
+  if(bgm.paused){ musicMuted=false; startMusic(); }
+  else{ musicMuted=true; bgm.pause(); musicBtn.classList.remove('playing'); musicBtn.setAttribute('aria-pressed','false'); musicBtn.setAttribute('aria-label','Play music'); }
 });
 
 /* ---------- HERO PARALLAX (gentle, transform-only) ---------- */
