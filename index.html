@@ -128,7 +128,7 @@ section{padding:64px 26px}
 .famcard p{font-size:13.5px;line-height:1.65;color:#5d4936;font-weight:300}
 .famquote{font-family:'Playfair Display',serif;font-style:italic;font-size:19.5px;line-height:1.55;text-align:center;color:var(--burgundy);margin-top:34px;padding:0 8px}
 
-/* ---------- LOCATION / TRAVEL ---------- */
+/* ---------- LOCATION ---------- */
 .locbox{margin-top:28px;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;background:#f3e8cd}
 .locbox .art{height:200px;position:relative}
 .locbox .art img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
@@ -140,11 +140,6 @@ section{padding:64px 26px}
 .vphoto{position:relative;border:2px solid var(--gold);border-radius:12px;overflow:hidden;background:#2b1a10;box-shadow:0 12px 26px rgba(59,32,14,.22);aspect-ratio:4/3}
 .vphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .vphoto .cap{position:absolute;left:0;right:0;bottom:0;padding:20px 12px 9px;background:linear-gradient(0deg,rgba(20,9,3,.85),transparent);color:#f7ecd2;font-size:12px;letter-spacing:.05em;text-align:center}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:30px}
-.tcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 16px;text-align:left}
-.tcard .ic{font-size:21px}
-.tcard h4{font-family:'Playfair Display',serif;font-size:16.5px;margin:9px 0 6px}
-.tcard p{font-size:13px;line-height:1.6;color:#5d4936;font-weight:300}
 
 /* ---------- CLOSING / FOOTER ---------- */
 .closing{position:relative;padding:0;height:500px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cream);overflow:hidden}
@@ -157,11 +152,10 @@ section{padding:64px 26px}
 footer{background:var(--brown);color:#cbb27f;text-align:center;padding:38px 26px 96px;font-size:12.5px;line-height:1.8;letter-spacing:.06em;font-weight:300}
 footer .heart{color:var(--burgundy2);font-size:19px;display:block;margin-bottom:10px}
 
-/* ---------- FLOATING PILL / LIGHTBOX ---------- */
+/* ---------- FLOATING PILL ---------- */
 #floatbar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;background:rgba(38,20,10,.92);backdrop-filter:blur(8px);border:1px solid rgba(198,161,91,.6);border-radius:999px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45)}
 #floatbar a{color:#f3e5bd;text-decoration:none;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;padding:13px 26px;font-weight:500}
 #floatbar a+a{border-left:1px solid rgba(198,161,91,.35)}
-#lbClose{position:absolute;top:18px;right:20px;background:none;border:1px solid var(--gold);color:var(--gold2);width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
 
 /* ---------- SMOOTH REVEAL ---------- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -287,17 +281,6 @@ footer .heart{color:var(--burgundy2);font-size:19px;display:block;margin-bottom:
     </div>
   </section>
 
-  <!-- TRAVEL -->
-  <section class="reveal" style="padding-top:6px">
-    <div class="eyebrow">Travel &amp; Stay</div>
-    <h2 class="title">Getting <em>here.</em></h2>
-    <div class="tgrid">
-      <div class="tcard stag"><div class="ic">✈️</div><h4>By air</h4><p>Share your travel details with the family, and we will help you reach the venue.</p></div>
-      <div class="tcard stag"><div class="ic">🚆</div><h4>By train</h4><p>Share your arrival details with the family, and we will guide you to the venue.</p></div>
-      <div class="tcard stag"><div class="ic">🛏️</div><h4>Where to stay</h4><p>Rooms are held for family and friends near the venue. Share your arrival details and we will confirm yours.</p></div>
-      <div class="tcard stag"><div class="ic">🧣</div><h4>Good to know</h4><p>January days in Silvassa are pleasant — carry a light layer for the evening functions.</p></div>
-    </div>
-  </section>
 
 
   <!-- CLOSING -->
