@@ -277,6 +277,32 @@ p.lead{font-size:19px;line-height:1.65;color:var(--ink-soft);font-style:italic;f
 #musicBtn{position:fixed;top:14px;right:calc(50% - min(250px,50vw) + 14px);z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(32,48,64,.82);color:var(--gold-bright);font-size:17px;cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 #musicBtn.show{display:flex}
 #musicBtn.playing{background:var(--gold);color:#203040}
+
+/* Alignment audit fix: letter-spacing adds trailing space after last
+   character, shifting centred text left. Compensate everywhere. */
+.eyebrow{text-indent:.34em}
+.ev-eyebrow{text-indent:.34em}
+.p-role{text-indent:.36em}
+.cover-small{text-indent:.4em}
+.cover-date{text-indent:.5em}
+.cover-names{text-indent:.04em}
+.hero .kicker{text-indent:.46em}
+.hero .date{text-indent:.42em}
+.scrolldown{text-indent:.44em}
+.cd-lab{text-indent:.3em}
+.su-small{margin-left:.4em}
+.su-date{text-indent:.03em}
+h2.title{text-indent:.04em}
+.footer{text-indent:.28em}
+.pill a{text-indent:.26em}
+.btn{padding-left:21px}
+#enterBtn{padding-left:38px}
+#toast{padding-left:24px}
+.monogram span{padding-left:.05em}
+.divider{width:100%}
+.divider .flourish{display:block;text-align:center;width:100%}
+#welcome .divider{margin:14px auto 8px}
+.arch-frame span{padding-top:8px;line-height:1}
 </style>
 </head>
 <body class="locked">
