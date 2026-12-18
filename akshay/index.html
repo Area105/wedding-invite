@@ -104,7 +104,7 @@ p.lead{font-size:19px;line-height:1.65;color:var(--ink-soft);font-style:italic;f
 #cover.open .door.right{transform:translateX(103%)}
 #cover .inner{position:relative;z-index:3;text-align:center;padding:30px 26px;transition:opacity .45s ease;max-width:430px;width:100%}
 #cover.open .inner{opacity:0;pointer-events:none}
-.monogram{width:108px;height:108px;box-sizing:border-box;padding:0 10px;margin:0 auto 26px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Allura',cursive;font-size:29px;line-height:1;white-space:nowrap;text-align:center;color:var(--gold2);background:rgba(0,0,0,.3);box-shadow:0 0 0 6px rgba(198,161,91,.12)}
+.monogram{width:130px;height:148px;box-sizing:border-box;margin:0 auto 22px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:rgba(0,0,0,.3)}.monogram::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,168,106,.55);border-radius:50%}.monogram span{font-family:'Allura',cursive;font-size:29px;letter-spacing:.05em;color:var(--gold2);line-height:1;padding-top:8px;white-space:nowrap}
 .cover-small{font-size:11px;letter-spacing:.4em;color:#d8c49a;text-transform:uppercase}
 .cover-names{font-family:'Allura',cursive;font-size:58px;color:var(--cream);margin:16px 0 6px;font-weight:500;letter-spacing:.04em}
 .cover-names .amp{color:var(--gold);font-style:italic}
@@ -285,12 +285,11 @@ p.lead{font-size:19px;line-height:1.65;color:var(--ink-soft);font-style:italic;f
 <div id="cover">
   <div class="door left"><div class="doorbg"></div></div><div class="door right"><div class="doorbg"></div></div>
   <div class="inner">
-    <div class="monogram">A &amp; D</div>
+    <div class="monogram"><span>A&nbsp;&amp;&nbsp;D</span></div>
     <div class="cover-small">Together with their families</div>
     <div class="cover-names">Akshay <span class="amp">&amp;</span> Dhanshri</div>
     <div class="cover-date">29 · 01 · 2027</div>
     <button id="enterBtn" type="button">Enter our wedding</button>
-    <div class="cover-note">Best experienced with sound on</div>
   </div>
 </div>
 
