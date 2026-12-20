@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="build-version" content="20261220-1358-song35">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Dhanshri &amp; Akshay — Wedding Invitation</title>
 <meta name="description" content="Dhanshri Ladkat &amp; Akshay Jadhav invite you to their wedding at CEEBEES Farm, Silvassa.">
@@ -502,6 +505,7 @@ var musicBtn=document.getElementById('musicBtn'), bgm=document.getElementById('b
 var musicWanted=false, musicMuted=false;
 function startMusic(){
   musicWanted=true;
+  try{ if(bgm.duration&&bgm.duration>290&&bgm.currentTime<35) bgm.currentTime=35; }catch(e){}
   var pr=bgm.play();
   if(pr&&pr.then){ pr.then(function(){
     musicBtn.classList.add('playing'); musicBtn.setAttribute('aria-pressed','true'); musicBtn.setAttribute('aria-label','Stop music');
@@ -518,6 +522,7 @@ document.getElementById('enterBtn').addEventListener('click', () => {
   startMusic();
   setTimeout(() => { cover.style.display = 'none'; }, 1350);
 });
+bgm.addEventListener('loadedmetadata',function(){ try{ if(bgm.duration>290&&bgm.currentTime<35) bgm.currentTime=35; }catch(e){} });
 bgm.addEventListener('ended',function(){ try{ bgm.currentTime=0; }catch(e){} bgm.play().catch(function(){}); });
 musicBtn.addEventListener('click',function(){
   if(bgm.paused){ musicMuted=false; startMusic(); }
