@@ -320,7 +320,7 @@ h2.title{text-indent:.04em}
 
 
 <button id="musicBtn" type="button" aria-label="Stop music" aria-pressed="false">♪</button>
-<audio id="bgm" loop preload="auto" src="https://area105.github.io/nishi-weds-vishal/SpotiMate.io%20-%20Family%20Reunion%20-%20Hesham%20Abdul%20Wahab.mp3"></audio>
+<audio id="bgm" loop preload="auto" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/07/e7/de07e781-b4ee-3dca-12bf-f13d60869945/mzaf_6223866669923228068.plus.aac.p.m4a"></audio>
 
 <div class="page" id="top">
 
@@ -505,7 +505,7 @@ function startMusic(){
   var pr=bgm.play();
   if(pr&&pr.then){ pr.then(function(){
     musicBtn.classList.add('playing'); musicBtn.setAttribute('aria-pressed','true'); musicBtn.setAttribute('aria-label','Stop music');
-    try{ if(bgm.currentTime<1.6) bgm.currentTime=1.6; }catch(e){}
+    
   }).catch(function(){ /* retry on next tap */ }); }
 }
 document.addEventListener('pointerdown',function(){
@@ -518,8 +518,7 @@ document.getElementById('enterBtn').addEventListener('click', () => {
   startMusic();
   setTimeout(() => { cover.style.display = 'none'; }, 1350);
 });
-bgm.addEventListener('timeupdate',function(){ if(bgm.currentTime>51.4){ try{ bgm.currentTime=1.6; }catch(e){} } });
-bgm.addEventListener('ended',function(){ try{ bgm.currentTime=1.6; }catch(e){} bgm.play().catch(function(){}); });
+bgm.addEventListener('ended',function(){ try{ bgm.currentTime=0; }catch(e){} bgm.play().catch(function(){}); });
 musicBtn.addEventListener('click',function(){
   if(bgm.paused){ musicMuted=false; startMusic(); }
   else{ musicMuted=true; bgm.pause(); musicBtn.classList.remove('playing'); musicBtn.setAttribute('aria-pressed','false'); musicBtn.setAttribute('aria-label','Play music'); }
